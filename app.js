@@ -80,6 +80,17 @@ function renderPlants() {
   const list = document.getElementById('plant-list');
   list.innerHTML = '';
 
+  // 식물이 하나도 없을 때
+  if (plants.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <p>첫 식물을 등록해보세요.</p>
+        <p>급여일을 놓치지 않게 알려드릴게요 🌱</p>
+      </div>
+    `;
+    return;
+  }
+
   plants.forEach(plant => {
     const daysLeft = daysUntilNext(plant);
     const isDue = daysLeft <= 0;
@@ -92,7 +103,7 @@ function renderPlants() {
       <p class="meta">마지막 급여: ${plant.lastFed}</p>
       <p class="status">${isDue ? `⚠️ 오늘 줄 차례예요 (${Math.abs(daysLeft)}일 지남)` : `다음 급여까지 ${daysLeft}일`}</p>
       <button class="btn-fed" onclick="markFedToday(${plant.id})">오늘 줬어요 ✓</button>
-      ${isDue ? '<p class="discount-banner">재구매 시 10% 할인 코드: PLANT10</p>' : ''}
+      ${isDue ? '<p class="discount-banner">지금 재구매하면 20% 할인 · 코드 PLANT20</p>' : ''}
     `;
     list.appendChild(card);
   });

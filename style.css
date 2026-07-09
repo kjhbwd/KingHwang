@@ -185,3 +185,24 @@ h1, .brand-small { font-family: 'Fraunces', serif; }
   color: var(--alert);
   font-weight: 600;
 }
+/* ...기존 코드 끝까지... */
+
+.motivation-banner {
+  background: var(--sun);
+  color: var(--forest);
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.motivation-banner strong {
+  text-decoration: underline;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--olive);
+  font-size: 14px;
+  line-height: 1.8;
+}
