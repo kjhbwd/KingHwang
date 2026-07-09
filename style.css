@@ -1,0 +1,187 @@
+:root {
+  --forest: #22392f;
+  --forest-light: #34544a;
+  --olive: #6b6b47;
+  --paper: #f2f1e9;
+  --paper-dim: #e6e4d6;
+  --sun: #e8a940;
+  --alert: #c9583a;
+  --text: #22261f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+h1, .brand-small { font-family: 'Fraunces', serif; }
+
+.hidden { display: none !important; }
+
+/* ---------- 로그인 화면 ---------- */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forest);
+}
+
+.login-card {
+  background: var(--paper);
+  padding: 48px 40px;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.brand { text-align: center; margin-bottom: 32px; }
+.brand-mark { font-size: 28px; color: var(--sun); }
+.brand h1 { font-size: 26px; font-weight: 700; margin: 8px 0 6px; }
+.tagline { font-size: 13px; color: var(--olive); font-style: italic; }
+
+#login-form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--paper-dim);
+  border-radius: 3px;
+  background: #fff;
+  font-size: 14px;
+  font-family: inherit;
+}
+#login-form input:focus {
+  outline: none;
+  border-color: var(--forest-light);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: var(--forest);
+  color: var(--paper);
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: var(--forest-light); }
+
+.switch-mode {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--olive);
+}
+.switch-mode a { color: var(--forest); font-weight: 600; }
+
+/* ---------- 식물 목록 화면 ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: var(--forest);
+  color: var(--paper);
+}
+.brand-small { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(242,241,233,0.4);
+  color: var(--paper);
+  padding: 7px 14px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--paper); }
+
+.content { max-width: 560px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.btn-add {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 2px dashed var(--olive);
+  border-radius: 4px;
+  color: var(--olive);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.btn-add:hover { border-color: var(--forest); color: var(--forest); }
+
+.add-form {
+  background: #fff;
+  border: 1px solid var(--paper-dim);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.add-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--paper-dim);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.cycle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--olive); }
+.cycle-row input { width: 60px; margin-bottom: 0; padding: 8px; }
+.form-actions { display: flex; gap: 8px; }
+.form-actions .btn-primary { width: auto; flex: 1; }
+.form-actions .btn-ghost { color: var(--olive); border-color: var(--paper-dim); }
+
+.plant-list { display: flex; flex-direction: column; gap: 12px; }
+
+.plant-card {
+  background: #fff;
+  border-left: 4px solid var(--forest-light);
+  border-radius: 4px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.plant-card.due { border-left-color: var(--alert); background: #fdf3f0; }
+
+.plant-card h3 { font-family: 'Fraunces', serif; font-size: 18px; margin-bottom: 4px; }
+.plant-card .meta { font-size: 13px; color: var(--olive); margin-bottom: 2px; }
+.plant-card .status {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0;
+  color: var(--forest-light);
+}
+.plant-card.due .status { color: var(--alert); }
+
+.btn-fed {
+  padding: 9px 16px;
+  background: var(--sun);
+  border: none;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+  cursor: pointer;
+}
+.btn-fed:hover { filter: brightness(0.95); }
+
+.discount-banner {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--alert);
+  font-weight: 600;
+}

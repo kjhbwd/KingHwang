@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식물 기록일지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 로그인 화면 -->
+  <section id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">◐</span>
+        <h1>식물 기록일지</h1>
+        <p class="tagline">잎이 기억하지 못하는 걸, 대신 기록해요</p>
+      </div>
+      <form id="login-form">
+        <input type="email" id="email" placeholder="이메일" required>
+        <input type="password" id="password" placeholder="비밀번호" required>
+        <button type="submit" class="btn-primary">로그인</button>
+      </form>
+      <p class="switch-mode">계정이 없으신가요? <a href="#" id="signup-link">회원가입</a></p>
+    </div>
+  </section>
+
+  <!-- 식물 목록 화면 -->
+  <section id="plants-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand-small">
+        <span class="brand-mark">◐</span> 내 식물
+      </div>
+      <button id="logout-btn" class="btn-ghost">로그아웃</button>
+    </header>
+
+    <main class="content">
+      <button id="add-plant-btn" class="btn-add">+ 새 식물 등록하기</button>
+
+      <div id="add-plant-form" class="add-form hidden">
+        <input type="text" id="plant-name" placeholder="식물 이름 (예: 몬스테라)">
+        <input type="text" id="plant-nutrient" placeholder="영양제 이름">
+        <div class="cycle-row">
+          <label>급여 주기</label>
+          <input type="number" id="plant-cycle" value="14" min="1">
+          <span>일마다</span>
+        </div>
+        <div class="form-actions">
+          <button id="save-plant-btn" class="btn-primary">등록</button>
+          <button id="cancel-plant-btn" class="btn-ghost">취소</button>
+        </div>
+      </div>
+
+      <div id="plant-list" class="plant-list">
+        <!-- 카드가 app.js에서 여기 채워짐 -->
+      </div>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
